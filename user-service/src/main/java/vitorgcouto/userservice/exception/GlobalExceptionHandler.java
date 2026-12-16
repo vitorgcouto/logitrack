@@ -25,4 +25,10 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(erros);
     }
 
+    @ExceptionHandler(CredencialInvalidaException.class)
+    public ResponseEntity<Map<String, String>> credencialInvalida(CredencialInvalidaException e) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(Map.of("erro", e.getMessage()));
+    }
+
 }
