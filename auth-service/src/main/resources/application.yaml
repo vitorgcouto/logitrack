@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: auth-service
+
+logitrack:
+  user-service-url: http://localhost:8082
+  token:
+    secret: ${JWT_SECRET}
+    expiracao-minutos: 60
+
+server:
+    port: 8081
