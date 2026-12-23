@@ -1,4 +1,7 @@
 package vitorgcouto.authservice.dto;
 
-public record TokenResponse() {
+
+public record TokenResponse(
+        String token
+) {
 }
