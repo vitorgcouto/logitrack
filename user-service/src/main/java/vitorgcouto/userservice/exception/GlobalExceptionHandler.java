@@ -13,22 +13,25 @@ import java.util.Map;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(EmailJaCadastradoException.class)
-    public ResponseEntity<Map<String, String>> jaCadastrado(EmailJaCadastradoException e) {
-        return ResponseEntity.status(HttpStatus.CONFLICT)
-                .body(Map.of("erro", e.getMessage()));
-    }
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<Map<String, String>> invalido(MethodArgumentNotValidException ex) {
-        Map<String, String> erros = new HashMap<>();
-        ex.getBindingResult().getFieldErrors()
-                .forEach(e -> erros.put(e.getField(), e.getDefaultMessage()));
-        return ResponseEntity.badRequest().body(erros);
+    public ResponseEntity<Map<String, String>> emailJaCadastrado(EmailJaCadastradoException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("erro", e.getMessage()));
     }
 
     @ExceptionHandler(CredencialInvalidaException.class)
     public ResponseEntity<Map<String, String>> credencialInvalida(CredencialInvalidaException e) {
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                .body(Map.of("erro", e.getMessage()));
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("erro", e.getMessage()));
     }
 
+    @ExceptionHandler(UsuarioNaoEncontradoException.class)
+    public ResponseEntity<Map<String, String>> naoEncontrado(UsuarioNaoEncontradoException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("erro", e.getMessage()));
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, String>> validacao(MethodArgumentNotValidException e) {
+        Map<String, String> erros = new HashMap<>();
+        e.getBindingResult().getFieldErrors()
+                .forEach(f -> erros.put(f.getField(), f.getDefaultMessage()));
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(erros);
+    }
 }

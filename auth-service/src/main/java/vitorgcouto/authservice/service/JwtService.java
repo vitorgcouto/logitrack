@@ -17,13 +17,13 @@ public class JwtService {
     private final SecretKey chave;
     private final long minutosDeExpiracao;
 
-    public JwtService(@Value("${logitrack.token.secret}")String segredo,
-                      @Value("${logitrack.token.expiracao-minutos}")long minutosDeExpiracao) {
+    public JwtService(@Value("${logitrack.token.secret}") String segredo,
+                      @Value("${logitrack.token.expiracao-minutos}") long minutosDeExpiracao) {
         this.chave = Keys.hmacShaKeyFor(segredo.getBytes(StandardCharsets.UTF_8));
         this.minutosDeExpiracao = minutosDeExpiracao;
     }
 
-    public String gerar(UsuarioValidadoResponse usuario){
+    public String gerar(UsuarioValidadoResponse usuario) {
         Instant agora = Instant.now();
         return Jwts.builder()
                 .subject(String.valueOf(usuario.id()))

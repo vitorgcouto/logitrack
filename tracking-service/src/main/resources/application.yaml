@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: tracking-service
+  mongodb:
+    uri: ${MONGO_URI:mongodb://localhost:27017/trackingdb}
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://localhost:27017/trackingdb}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      group-id: tracking-service
+      auto-offset-reset: earliest
+    listener:
+      missing-topics-fatal: false
+server:
+  port: 8085
+logitrack:
+  token:
+    secret: ${JWT_SECRET}
